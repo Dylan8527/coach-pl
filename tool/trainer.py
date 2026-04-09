@@ -89,7 +89,7 @@ def build_training_trainer(args: argparse.Namespace, cfg: DictConfig) -> tuple[p
             filename=filename,
             monitor="epoch",
             save_last="link",
-            save_top_k=5,
+            save_top_k=cfg.TRAINER.CHECKPOINT.SAVE_TOP_K,
             mode="max",
             every_n_epochs=cfg.TRAINER.CHECKPOINT.EVERY_N_EPOCHS,
         )

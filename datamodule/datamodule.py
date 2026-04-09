@@ -55,6 +55,7 @@ class BaseDataModule(pl.LightningDataModule):
             collate_fn=self.train_dataset.collate_fn,
             pin_memory=cfg.PIN_MEMORY,
             persistent_workers=cfg.PERSISTENT_WORKERS,
+            prefetch_factor=cfg.PREFETCH_FACTOR if cfg.TRAIN.NUM_WORKERS > 0 else None,
         )
 
         if hasattr(self, "train_batch_sampler"):
@@ -76,12 +77,14 @@ class BaseDataModule(pl.LightningDataModule):
 
     def val_dataloader(self) -> DataLoader:
         cfg = self.cfg.DATAMODULE.DATALOADER
+        val_num_workers = cfg.VAL.NUM_WORKERS if cfg.VAL.NUM_WORKERS > 0 else cfg.TRAIN.NUM_WORKERS
         dataloader_params = dict(
             dataset=self.val_dataset,
-            num_workers=cfg.VAL.NUM_WORKERS if cfg.VAL.NUM_WORKERS > 0 else cfg.TRAIN.NUM_WORKERS,
+            num_workers=val_num_workers,
             collate_fn=self.val_dataset.collate_fn,
             pin_memory=cfg.PIN_MEMORY,
             persistent_workers=cfg.PERSISTENT_WORKERS,
+            prefetch_factor=cfg.PREFETCH_FACTOR if val_num_workers > 0 else None,
         )
 
         if hasattr(self, "val_batch_sampler"):
@@ -102,12 +105,14 @@ class BaseDataModule(pl.LightningDataModule):
 
     def test_dataloader(self) -> DataLoader:
         cfg = self.cfg.DATAMODULE.DATALOADER
+        test_num_workers = cfg.TEST.NUM_WORKERS if cfg.TEST.NUM_WORKERS > 0 else cfg.TRAIN.NUM_WORKERS
         dataloader_params = dict(
             dataset=self.test_dataset,
-            num_workers=cfg.TEST.NUM_WORKERS if cfg.TEST.NUM_WORKERS > 0 else cfg.TRAIN.NUM_WORKERS,
+            num_workers=test_num_workers,
             collate_fn=self.test_dataset.collate_fn,
             pin_memory=cfg.PIN_MEMORY,
             persistent_workers=cfg.PERSISTENT_WORKERS,
+            prefetch_factor=cfg.PREFETCH_FACTOR if test_num_workers > 0 else None,
         )
 
         # Similar to `val_dataloader`.

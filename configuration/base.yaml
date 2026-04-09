@@ -6,6 +6,7 @@ DATAMODULE:
     PIN_MEMORY: False
     DROP_LAST: False
     PERSISTENT_WORKERS: False
+    PREFETCH_FACTOR: 2  # Number of batches each worker pre-fetches (PyTorch default: 2)
 
     TRAIN:
       BATCH_SIZE: 0
@@ -52,6 +53,7 @@ TRAINER:
   PRECISION: 32-true         # Options: `16-true`, `16-mixed`, `bf16-true`, `bf16-mixed`, `32-true`, `64-true`
   CHECKPOINT:
     EVERY_N_EPOCHS: 10
+    SAVE_TOP_K: 5            # -1 to save all checkpoints
 
     SAVE_BEST: False         # If True, monitor will be required
     MONITOR: null
